@@ -1,0 +1,5 @@
+'use client';
+import {useState} from 'react';import {useRouter} from 'next/navigation';import {API} from '../../lib';
+export default function Login(){const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [err,setErr]=useState('');const router=useRouter();
+async function submit(e:React.FormEvent){e.preventDefault();const body=new URLSearchParams({username:email,password});const r=await fetch(`${API}/api/auth/login`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});const d=await r.json();if(!r.ok){setErr(d.detail||'Login failed');return}localStorage.setItem('ejh_token',d.access_token);router.push('/dashboard')}
+return <main className="wrap"><form className="formbox" onSubmit={submit}><h1>Welcome back</h1><label>Email</label><input className="field" type="email" required value={email} onChange={e=>setEmail(e.target.value)}/><label>Password</label><input className="field" type="password" required value={password} onChange={e=>setPassword(e.target.value)}/>{err&&<p style={{color:'crimson'}}>{err}</p>}<button className="btn" style={{width:'100%'}}>Sign in</button></form></main>}
